@@ -2,7 +2,7 @@
   "name": "Pencil",
   "devDependencies": {
     "electron": "16.0.0",
-    "electron-builder": "23.3.3",
+    "electron-builder": "^23.6.0",
     "electron-rebuild": "^1.8.5",
     "rimraf": "^2.5.4"
   },
@@ -12,9 +12,10 @@
     "copyright": "Copyright © 2008-2016 Evolus. All rights reserved.",
     "mac": {
       "category": "public.app-category.graphics-design",
+       "icon": "build/icon.icns",
       "target": [{
            "target": "dmg",
-           "arch": ["arm64"]
+           "arch": ["universal"]
       }]
     },
     "dmg": {
@@ -40,9 +41,9 @@
       "target": [
         "deb",
         "rpm",
-        "tar.gz"
+        "tar.gz",
+        "freebsd"
       ],
-      "depends": [],
       "category": "Graphics",
       "packageCategory": "graphics"
     },
@@ -60,7 +61,6 @@
       "allowToChangeInstallationDirectory": true
     },
     "electronDownload": {
-      "cache": ".electron-cache"
     },
     "fileAssociations": {
       "ext": [
